@@ -25,53 +25,129 @@
   
 }
 
-.tile {
-  width: 100px;
-  height: 100px;
-  background-color: rgba(170, 59, 255, 0.35);
+
+.resultscreen {
+  width: 520px;
+  padding: 16px 20px;
+  margin: 24px 0 20px 0;
+  background: rgba(30, 20, 45, 0.85);
+  border: 1px solid rgba(170, 59, 255, 0.3);
+  border-radius: 16px;
+  min-height: 60px;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 24px;
-  cursor: pointer;
-  border-radius: 8px;
-  transition: background-color 0.4s ease;
+  font-weight: 600;
+  color: #ffffff;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
 }
 
-.tile:hover {
-  background-color: rgba(170, 59, 255, 0.5);
+.resultscreen.win {
+  color: #4ecdc4;
+  border-color: rgba(78, 205, 196, 0.3);
+  background: rgba(78, 205, 196, 0.08);
+}
+
+.resultscreen.draw {
+  color: #ffd93d;
+  border-color: rgba(255, 217, 61, 0.3);
+  background: rgba(255, 217, 61, 0.08);
+}
+
+.resetbtn {
+  padding: 12px 48px;
+  font-size: 18px;
+  font-weight: 600;
+  background: rgba(170, 59, 255, 0.85);
+  color: #ffffff;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  letter-spacing: 0.5px;
+}
+
+.resetbtn:hover {
+  background: rgba(170, 59, 255, 1);
+  transform: translateY(-2px);
+}
+
+.resetbtn:active {
+  transform: translateY(0px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+
+.gamescreen-container {
+  position: relative;
+  display: inline-block;
 }
 
 .strikeline {
   position: absolute;
-  height: 4px;
-  width: 0px;
-  background-color: var(--accent);
-  top: 50%;
-  left: 50%;
-  transform-origin: left center;
-  transition: transform 0.3s ease, width 0.3s ease;
-}
-
-.resultscreen {
-  font-size: 214px;
-  font-weight: bold;
-  color: var(--accent);
-  min-height: 40px;
-  margin: 20px 0;
-}
-
-.resetbtn {
-  padding: 10px 20px;
-  font-size: 16px;
-  background-color: var(--accent);
-  color: var(--text-h);
-  border: none;
+  height: 6px;
+  background-color: #ff6b6b;
   border-radius: 4px;
-  cursor: pointer;
-  transition: opacity 0.3s ease;
+  box-shadow: 0 0 20px rgba(255, 107, 107, 0.5);
+  transition: all 0.4s ease;
+  pointer-events: none;
+  z-index: 10;
+  width: 0;
+  opacity: 0;
+  animation: strikeAppear 0.4s ease forwards;
 }
 
-.resetbtn:hover {
-  opacity: 0.85;
+@keyframes strikeAppear {
+  0% {
+    width: 0;
+    opacity: 0;
+  }
+  100% {
+    width: var(--strike-width, 90%);
+    opacity: 1;
+  }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  10%, 30%, 50%, 70%, 90% { transform: translateX(-8px); }
+  20%, 40%, 60%, 80% { transform: translateX(8px); }
+}
+
+.gamescreen.shake {
+  animation: shake 0.5s ease-in-out;
+}
+
+.tile {
+  width: 100px;
+  height: 100px;
+  background-color: rgba(170, 59, 255, 0.55);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36px;
+  font-weight: bold;
+  cursor: pointer;
+  border-radius: 12px;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  position: relative;
+  z-index: 1;
+}
+
+.tile:hover:not(.taken) {
+  background-color: rgba(170, 59, 255, 0.7);
+  transform: scale(1.05);
+}
+
+.tile.taken {
+  cursor: not-allowed;
+  background-color: rgba(120, 40, 190, 0.75);
+}
+
+.gamescreen.game-over .tile {
+  cursor: not-allowed;
+  opacity: 0.6;
 }
